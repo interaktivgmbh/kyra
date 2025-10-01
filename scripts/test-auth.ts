@@ -3,7 +3,14 @@
 const KEYCLOAK_URL = "http://localhost:8080";
 const GATEWAY_URL = "http://localhost:3000";
 const CLIENT_ID = "kyra";
-const CLIENT_SECRET = "NDmBgPZaIXFOgHh9XGrSfsuht7Ogs8xl";
+const CLIENT_SECRET = process.env.KEYCLOAK_CLIENT_SECRET;
+
+if (!CLIENT_SECRET) {
+  console.error("❌ KEYCLOAK_CLIENT_SECRET not set in .env file");
+  console.error("Run: bun run scripts/setup-keycloak.ts");
+  console.error("Then copy the client secret to your .env file");
+  process.exit(1);
+}
 
 console.log("🔐 Testing Keycloak authentication...\n");
 

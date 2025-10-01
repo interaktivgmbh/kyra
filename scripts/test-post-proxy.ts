@@ -1,6 +1,13 @@
 #!/usr/bin/env bun
 
-const CLIENT_SECRET = process.env.CLIENT_SECRET || "bdpvC1jS8LmHJAQYU6mvUJnZ7J7dvAfG";
+const CLIENT_SECRET = process.env.KEYCLOAK_CLIENT_SECRET;
+
+if (!CLIENT_SECRET) {
+  console.error("❌ KEYCLOAK_CLIENT_SECRET not set in .env file");
+  console.error("Run: bun run scripts/setup-keycloak.ts");
+  console.error("Then copy the client secret to your .env file");
+  process.exit(1);
+}
 
 console.log("🧪 Testing POST requests through proxy...\n");
 
