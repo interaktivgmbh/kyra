@@ -1,5 +1,7 @@
 {
   "name": "kyra",
+  "description": "Centralized gateway for AI tools",
+  "author": "Interaktiv GmbH",
   "module": "index.ts",
   "type": "module",
   "private": true,
