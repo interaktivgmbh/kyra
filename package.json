@@ -8,18 +8,27 @@
     "build": "bun build ./index.ts --outdir ./dist --target bun",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
     "test": "bun test",
     "check": "bun run lint && bun run typecheck && bun test && bun run build"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
     "@types/bun": "latest",
+    "@types/pg": "^8.15.5",
     "@typescript-eslint/eslint-plugin": "^8.45.0",
     "@typescript-eslint/parser": "^8.45.0",
+    "drizzle-kit": "^0.31.5",
     "eslint": "^9.36.0",
     "typescript-eslint": "^8.45.0"
   },
   "peerDependencies": {
     "typescript": "^5"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.44.5",
+    "postgres": "^3.4.7",
+    "zod": "^4.1.11"
   }
 }
