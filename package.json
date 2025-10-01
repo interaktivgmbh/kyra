@@ -11,7 +11,11 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "test": "bun test",
-    "check": "bun run lint && bun run typecheck && bun test && bun run build"
+    "check": "bun run lint && bun run typecheck && bun test && bun run build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:clean": "docker-compose down -v",
+    "docker:logs": "docker-compose logs -f"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
@@ -30,7 +34,9 @@
   "dependencies": {
     "drizzle-orm": "^0.44.5",
     "express": "^5.1.0",
+    "express-session": "^1.18.2",
     "http-proxy-middleware": "^3.0.5",
+    "keycloak-connect": "^26.1.1",
     "postgres": "^3.4.7",
     "zod": "^4.1.11"
   }
