@@ -10,7 +10,7 @@ const getDbUrl = () => {
 
 export default {
   schema: "./src/db/schema.ts",
-  out: "./migrations",
+  out: "./drizzle",
   dialect: "postgresql",
   dbCredentials: {
     url: getDbUrl()
