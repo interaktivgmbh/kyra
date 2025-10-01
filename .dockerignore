@@ -1,0 +1,45 @@
+# Dependencies
+node_modules
+
+# Development
+.env
+.env.local
+.env.*.local
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+.DS_Store
+.claude
+
+# Build artifacts
+dist
+
+# Logs
+*.log
+logs
+
+# Tests
+test
+*.test.ts
+*.spec.ts
+
+# Documentation
+README.md
+CLAUDE.md
+DESIGN_PROXY_CACHE.md
+
+# Scripts (not needed in container)
+scripts
+
+# Tools (not needed in container)
+tools
+
+# Docker
+docker-compose.yml
+Dockerfile
+.dockerignore
