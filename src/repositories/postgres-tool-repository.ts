@@ -1,4 +1,4 @@
-import { eq, and } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import { tools } from "@/db/schema";
 import type { Tool, RegisterToolDto } from "@/schemas/tool.schema";
@@ -14,7 +14,6 @@ export class PostgresToolRepository implements ToolRepository {
     const newTool = {
       id: dto.id,
       baseUrl: dto.baseUrl,
-      tenantId: dto.tenantId,
       createdAt: new Date(),
       updatedAt: new Date()
     };
@@ -26,27 +25,26 @@ export class PostgresToolRepository implements ToolRepository {
     return result;
   }
 
-  async get(tenantId: string, toolId: string): Promise<Tool | null> {
+  async get(toolId: string): Promise<Tool | null> {
     const [tool] = await this.db
       .select()
       .from(tools)
-      .where(and(eq(tools.id, toolId), eq(tools.tenantId, tenantId)))
+      .where(eq(tools.id, toolId))
       .limit(1);
 
     return tool || null;
   }
 
-  async list(tenantId: string): Promise<Tool[]> {
+  async list(): Promise<Tool[]> {
     return await this.db
       .select()
-      .from(tools)
-      .where(eq(tools.tenantId, tenantId));
+      .from(tools);
   }
 
-  async delete(tenantId: string, toolId: string): Promise<boolean> {
+  async delete(toolId: string): Promise<boolean> {
     const result = await this.db
       .delete(tools)
-      .where(and(eq(tools.id, toolId), eq(tools.tenantId, tenantId)))
+      .where(eq(tools.id, toolId))
       .returning();
 
     return result.length > 0;

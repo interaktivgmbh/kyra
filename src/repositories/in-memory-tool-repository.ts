@@ -2,17 +2,7 @@ import type { Tool, RegisterToolDto } from "@/schemas/tool.schema";
 import type { ToolRepository } from "@/repositories/tool-repository";
 
 export class InMemoryToolRepository implements ToolRepository {
-  // Nested map: tenantId -> toolId -> Tool
-  private tools: Map<string, Map<string, Tool>> = new Map();
-
-  private getTenantMap(tenantId: string): Map<string, Tool> {
-    let tenantMap = this.tools.get(tenantId);
-    if (!tenantMap) {
-      tenantMap = new Map();
-      this.tools.set(tenantId, tenantMap);
-    }
-    return tenantMap;
-  }
+  private tools: Map<string, Tool> = new Map();
 
   async register(dto: RegisterToolDto): Promise<Tool> {
     const now = new Date();
@@ -23,41 +13,20 @@ export class InMemoryToolRepository implements ToolRepository {
       updatedAt: now
     };
 
-    const tenantMap = this.getTenantMap(dto.tenantId);
-    tenantMap.set(dto.id, tool);
+    this.tools.set(dto.id, tool);
     return tool;
   }
 
-  async get(tenantId: string, toolId: string): Promise<Tool | null> {
-    const tenantMap = this.tools.get(tenantId);
-    if (!tenantMap) {
-      return null;
-    }
-    return tenantMap.get(toolId) || null;
+  async get(toolId: string): Promise<Tool | null> {
+    return this.tools.get(toolId) || null;
   }
 
-  async list(tenantId: string): Promise<Tool[]> {
-    const tenantMap = this.tools.get(tenantId);
-    if (!tenantMap) {
-      return [];
-    }
-    return Array.from(tenantMap.values());
+  async list(): Promise<Tool[]> {
+    return Array.from(this.tools.values());
   }
 
-  async delete(tenantId: string, toolId: string): Promise<boolean> {
-    const tenantMap = this.tools.get(tenantId);
-    if (!tenantMap) {
-      return false;
-    }
-
-    const deleted = tenantMap.delete(toolId);
-
-    // Clean up empty tenant maps
-    if (tenantMap.size === 0) {
-      this.tools.delete(tenantId);
-    }
-
-    return deleted;
+  async delete(toolId: string): Promise<boolean> {
+    return this.tools.delete(toolId);
   }
 
   clear(): void {
@@ -65,10 +34,6 @@ export class InMemoryToolRepository implements ToolRepository {
   }
 
   getAll(): Tool[] {
-    const allTools: Tool[] = [];
-    for (const tenantMap of this.tools.values()) {
-      allTools.push(...tenantMap.values());
-    }
-    return allTools;
+    return Array.from(this.tools.values());
   }
 }
