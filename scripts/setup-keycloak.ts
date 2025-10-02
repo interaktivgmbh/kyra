@@ -107,6 +107,70 @@ if (clientResponse.status === 409) {
   console.log(`✅ Created client "${CLIENT_ID}"`);
 }
 
+// Create or update user
+console.log(`\n👤 Setting up user "interaktiv"...`);
+
+// Check if user exists
+const existingUsersResponse = await fetch(
+  `${KEYCLOAK_URL}/admin/realms/${REALM_NAME}/users?username=interaktiv`,
+  {
+    headers: { Authorization: `Bearer ${token}` },
+  }
+);
+
+const existingUsers = await existingUsersResponse.json() as Array<{ id: string }>;
+
+if (existingUsers.length > 0 && existingUsers[0]) {
+  // User exists - delete and recreate to ensure clean state
+  const userId = existingUsers[0].id;
+  console.log(`   Deleting existing user...`);
+
+  await fetch(
+    `${KEYCLOAK_URL}/admin/realms/${REALM_NAME}/users/${userId}`,
+    {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    }
+  );
+  console.log(`   ✅ Deleted existing user`);
+}
+
+// Create user
+console.log(`   Creating user...`);
+const userResponse = await fetch(
+  `${KEYCLOAK_URL}/admin/realms/${REALM_NAME}/users`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      username: "interaktiv",
+      enabled: true,
+      emailVerified: true,
+      email: "interaktiv@example.com",
+      firstName: "Interaktiv",
+      lastName: "User",
+      credentials: [
+        {
+          type: "password",
+          value: "1nterakt1v",
+          temporary: false,
+        },
+      ],
+      requiredActions: [],
+    }),
+  }
+);
+
+if (userResponse.status === 201) {
+  console.log(`✅ Created user "interaktiv"`);
+} else if (!userResponse.ok) {
+  console.error("❌ Failed to create user:", await userResponse.text());
+  process.exit(1);
+}
+
 // Get client secret
 console.log("\n🔑 Retrieving client secret...");
 const clientsResponse = await fetch(
@@ -148,13 +212,22 @@ const secretData = await secretResponse.json() as { value: string };
 const clientSecret = secretData.value;
 
 console.log("\n✅ Keycloak setup complete!\n");
-console.log("Configuration:");
+console.log("Service Client Configuration:");
 console.log(`  Realm: ${REALM_NAME}`);
 console.log(`  Client ID: ${CLIENT_ID}`);
 console.log(`  Client Secret: ${clientSecret}`);
 console.log(`\nToken endpoint: ${KEYCLOAK_URL}/realms/${REALM_NAME}/protocol/openid-connect/token`);
-console.log(`\nTo get a token:`);
+console.log(`\nTo get a service token:`);
 console.log(`curl -X POST ${KEYCLOAK_URL}/realms/${REALM_NAME}/protocol/openid-connect/token \\`);
 console.log(`  -d "grant_type=client_credentials" \\`);
 console.log(`  -d "client_id=${CLIENT_ID}" \\`);
 console.log(`  -d "client_secret=${clientSecret}"`);
+
+console.log(`\n\nUser Credentials:`);
+console.log(`  Username: interaktiv`);
+console.log(`  Password: 1nterakt1v`);
+
+console.log(`\n\nFrontend Client Registration:`);
+console.log(`  Frontends should register themselves using scripts/register-frontend-client.ts`);
+console.log(`  Example:`);
+console.log(`    CLIENT_ID=my-app FRONTEND_URL=http://localhost:5174 bun run scripts/register-frontend-client.ts`);
