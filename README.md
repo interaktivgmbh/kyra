@@ -23,8 +23,11 @@ bun run db:migrate
 # Start gateway
 bun run dev
 
-# Test everything works
-bun run scripts/test-readme.ts
+# In another terminal, start the sample tool (for testing)
+bun run tools/sample-tool.ts
+
+# Run comprehensive integration tests
+bun run scripts/test-integration.ts
 ```
 
 ## Usage
@@ -58,7 +61,8 @@ bun run docker:up                      # Start containers
 bun run docker:clean                   # Reset everything (deletes volumes)
 bun run dev                            # Start gateway
 bun run check                          # Lint, typecheck, test, build
-bun run scripts/test-readme.ts         # Test all README examples
+bun run scripts/test-integration.ts    # Comprehensive integration & load tests (43 tests, 27k+ requests)
+bun run scripts/test-readme.ts         # Quick smoke test
 ```
 
 ## API Endpoints
