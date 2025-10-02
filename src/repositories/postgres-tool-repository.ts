@@ -4,6 +4,7 @@ import { tools } from "@/db/schema";
 import type { Tool, RegisterToolDto } from "@/schemas/tool.schema";
 import type { ToolRepository } from "@/repositories/tool-repository";
 import type * as schema from "@/db/schema";
+import { invalidateProxyCache, clearProxyCache } from "@/middleware/proxy.middleware";
 
 export class PostgresToolRepository implements ToolRepository {
   constructor(
@@ -47,10 +48,18 @@ export class PostgresToolRepository implements ToolRepository {
       .where(eq(tools.id, toolId))
       .returning();
 
+    // Invalidate proxy cache for deleted tool
+    if (result.length > 0) {
+      invalidateProxyCache(toolId);
+    }
+
     return result.length > 0;
   }
 
   async clear(): Promise<void> {
     await this.db.delete(tools);
+
+    // Clear all proxy caches when clearing all tools
+    clearProxyCache();
   }
 }
