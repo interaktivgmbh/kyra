@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2025 Interaktiv GmbH
+
 import { createProxyMiddleware } from "http-proxy-middleware";
 import type { RequestHandler } from "http-proxy-middleware";
 import type { Request, Response, NextFunction } from "express";

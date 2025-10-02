@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2025 Interaktiv GmbH
+
 export interface KeycloakConfig {
   realm: string;
   "auth-server-url": string;

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2025 Interaktiv GmbH
+
 import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 export const tools = pgTable("tools", {

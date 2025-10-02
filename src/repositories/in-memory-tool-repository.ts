@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2025 Interaktiv GmbH
+
 import type { Tool, RegisterToolDto } from "@/schemas/tool.schema";
 import type { ToolRepository } from "@/repositories/tool-repository";
 import { invalidateProxyCache, clearProxyCache } from "@/middleware/proxy.middleware";
