@@ -37,8 +37,7 @@ export function createApp(config: AppConfig, toolRepository: ToolRepository) {
   app.use("/api/admin/tools", keycloak.protect(), toolRoutes);
 
   // Proxy routes at /api/tools/:toolId (protected)
-  app.all("/api/tools/:toolId", keycloak.protect(), toolProxyMiddleware);
-  app.all("/api/tools/:toolId/*path", keycloak.protect(), toolProxyMiddleware);
+  app.use("/api/tools/:toolId", keycloak.protect(), toolProxyMiddleware);
 
   return app;
 }
